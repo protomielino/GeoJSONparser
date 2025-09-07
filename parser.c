@@ -63,6 +63,12 @@ int main(int argc, char *argv[])
 
           if (strcmp(geometry.m_type, "Point") == 0) {
               printf("    [Point] [%ld/%ld/%ld]\n", idx_pol+1, size_pol, size_crd);
+
+              // since we are dealing with points idx_crd showld be 1
+              // so the index could be just 0, with no loop
+              for (int idx_crd = 0; idx_crd < size_crd; ++idx_crd) {
+                  printf("      %f, %f\n", lat[idx_crd], lon[idx_crd]);
+              }
           }
           else if (strcmp(geometry.m_type, "Polygon") == 0) {
               printf("    [Polygon] [%ld/%ld/%ld]\n", idx_pol+1, size_pol, size_crd);
